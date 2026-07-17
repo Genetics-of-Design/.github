@@ -1,0 +1,38 @@
+# Pre-commit hooks for the org profile repo (.github).
+#
+# This repo holds the public GitHub org profile README and nothing else, so it
+# gets file hygiene only — there is no code here to lint or type-check.
+#
+# Install once:  uvx pre-commit install
+# Run manually:  uvx pre-commit run --all-files
+#
+# CI runs this exact same config on every push/PR (.github/workflows/pre-commit.yml).
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+        name: Trim trailing whitespace
+      - id: end-of-file-fixer
+        name: Fix end of files
+      - id: check-yaml
+        name: Check YAML syntax
+      - id: check-case-conflict
+        name: Check for case conflicts
+      - id: check-merge-conflict
+        name: Check for merge conflicts
+      - id: mixed-line-ending
+        name: Fix mixed line endings
+        args: ["--fix=lf"]
+      - id: check-added-large-files
+        name: Check for large files
+        args: ["--maxkb=1000"]
+
+  - repo: local
+    hooks:
+      - id: no-ds-store
+        name: Block .DS_Store
+        entry: .DS_Store must never be committed
+        language: fail
+        files: (^|/)\.DS_Store$
