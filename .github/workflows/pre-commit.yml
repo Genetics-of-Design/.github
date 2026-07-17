@@ -1,0 +1,33 @@
+# Runs the same .pre-commit-config.yaml that developers run locally, so nothing
+# merges to main that the hooks would reject.
+#
+# No language runtime is set up: this repo is markdown only, so the hooks are file
+# hygiene and need nothing but pre-commit itself.
+#
+# (The nested .github/.github/ path is not a mistake — this IS the org's `.github`
+# repo, and Actions still expects workflows under `<repo-root>/.github/workflows/`.)
+name: pre-commit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  pre-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Cache pre-commit hook environments
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pre-commit
+          key: pre-commit-${{ runner.os }}-${{ hashFiles('.pre-commit-config.yaml') }}
+
+      - name: Run pre-commit
+        run: uvx pre-commit run --all-files --show-diff-on-failure
