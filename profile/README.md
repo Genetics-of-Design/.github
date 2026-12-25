@@ -8,10 +8,10 @@
 
 ---
 
-Pen-plotted originals and giclée editions across five categories drawn from the measured world:
+Pen-plotted drawings of genes, genomes and proteins, by Nabil Azamy.
 
-> **Omics · Terrain · Ad Astra · Visage · Life**
+Most start from real data, such as the sequence of a genome or the structure of a protein. The studio exhibits the work, plots live at events and takes commissions.
 
-The studio's public face lives at [**geneticsofdesign.io**](https://geneticsofdesign.io). This GitHub organisation hosts private studio infrastructure — production tooling, brand system, piece archive, and fulfillment glue.
+[**geneticsofdesign.io**](https://geneticsofdesign.io) · [info@geneticsofdesign.io](mailto:info@geneticsofdesign.io)
 
-For prints, commissions, and exhibition enquiries: [info@geneticsofdesign.io](mailto:info@geneticsofdesign.io).
+This organization holds the studio's tools and archive, which are private.
