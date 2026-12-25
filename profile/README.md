@@ -10,7 +10,7 @@
 
 Pen-plotted drawings of genes, genomes and proteins, by Nabil Azamy.
 
-The work starts from real measurements of genomes and proteins, drawn in ink on paper. The studio exhibits it, plots live at events and takes commissions.
+Most start from real data, such as the sequence of a genome or the structure of a protein. The studio exhibits the work, plots live at events and takes commissions.
 
 [**geneticsofdesign.io**](https://geneticsofdesign.io) · [info@geneticsofdesign.io](mailto:info@geneticsofdesign.io)
 
