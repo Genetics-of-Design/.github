@@ -1,0 +1,11 @@
+# Keeps this repo's packages up to date. A security fix gets a pull request as soon as there is
+# one. Everything else comes in one pull request a month. Nothing merges by itself.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ['*']
