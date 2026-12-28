@@ -1,0 +1,35 @@
+# Lets a job install private repos of the same organization over SSH, with a read-only deploy key
+# for each. A deploy key opens one repo, and GitHub stops at the first key it recognizes. So each
+# repo gets its own host name, and git swaps it in for that repo only.
+#
+#   - uses: Genetics-of-Design/.github/actions/library-keys@main
+#     env:
+#       MY_LIBRARY_DEPLOY_KEY: ${{ secrets.MY_LIBRARY_DEPLOY_KEY }}
+#     with:
+#       repos: my-library
+name: Keys for private libraries
+description: Lets git fetch private repos of this organization with read-only deploy keys
+inputs:
+  repos:
+    description: Repo names, separated by spaces. The key for my-library is read from MY_LIBRARY_DEPLOY_KEY.
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        REPOS: ${{ inputs.repos }}
+        OWNER: ${{ github.repository_owner }}
+      run: |
+        mkdir -p ~/.ssh && chmod 700 ~/.ssh
+        ssh-keyscan -t rsa,ed25519 github.com >> ~/.ssh/known_hosts 2>/dev/null
+        for repo in $REPOS; do
+          name="$(tr 'a-z-' 'A-Z_' <<< "$repo")_DEPLOY_KEY"
+          if [ -z "${!name}" ]; then
+            echo "::error::$name is empty. Add it as a repo secret, for Actions and for Dependabot."
+            exit 1
+          fi
+          (umask 077 && printf '%s\n' "${!name}" > ~/.ssh/"$repo")
+          printf 'Host github-%s\n  HostName github.com\n  HostKeyAlias github.com\n  User git\n  IdentityFile ~/.ssh/%s\n  IdentitiesOnly yes\n' "$repo" "$repo" >> ~/.ssh/config
+          git config --global url."ssh://git@github-$repo/$OWNER/$repo".insteadOf "ssh://git@github.com/$OWNER/$repo"
+        done
